@@ -1,0 +1,152 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.3384860",
+  "source_sha256": "e354e3a4d4d2a6778b47f3cafdd0a2baeafd7dcda41e0207cc2ec489a69ffc6d",
+  "license": "CC BY 4.0",
+  "sklearn_version": "1.10.0",
+  "seed": 42,
+  "task": "Same-period PHQ-9 >=10 screening association; not a 14-day forecast or diagnosis",
+  "source_participants": 185,
+  "excluded": {
+    "assessment_outside_initial_14_to_17_days": 86,
+    "incomplete_phq9": 7,
+    "insufficient_mood_days": 8
+  },
+  "eligible_participants": 84,
+  "eligible_positive": 65,
+  "splits": {
+    "train": {
+      "n": 50,
+      "positive_n": 39
+    },
+    "validation": {
+      "n": 17,
+      "positive_n": 13
+    },
+    "test": {
+      "n": 17,
+      "positive_n": 13
+    }
+  },
+  "features": [
+    "mood_mean",
+    "mood_change",
+    "mood_sd"
+  ],
+  "mood_scale": "Moodpath 0..4; MindMonitor 1..5 is not validated as equivalent",
+  "limitations": [
+    "Only one PHQ-9 per participant; this is not prospective prediction",
+    "Case-enriched sample; observed prevalence is not population prevalence",
+    "No energy or tension ratings matching MindMonitor",
+    "Small held-out test and only four PHQ-9-negative participants",
+    "Model and threshold are not validated for app users or clinical decisions"
+  ],
+  "results": {
+    "mood_mean_only": {
+      "validation": {
+        "n": 17,
+        "positive_n": 13,
+        "threshold": 0.32916707290899194,
+        "confusion": {
+          "tn": 1,
+          "fp": 3,
+          "fn": 0,
+          "tp": 13
+        },
+        "sensitivity": 1.0,
+        "specificity": 0.25,
+        "precision": 0.8125,
+        "average_precision": 0.953492340992341,
+        "roc_auc": 0.8461538461538461,
+        "brier": 0.1301304965619795
+      },
+      "test": {
+        "n": 17,
+        "positive_n": 13,
+        "threshold": 0.32916707290899194,
+        "confusion": {
+          "tn": 0,
+          "fp": 4,
+          "fn": 0,
+          "tp": 13
+        },
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "precision": 0.7647058823529411,
+        "average_precision": 0.9751850713389174,
+        "roc_auc": 0.9230769230769231,
+        "brier": 0.11156033351823746
+      }
+    },
+    "mood_three_features": {
+      "validation": {
+        "n": 17,
+        "positive_n": 13,
+        "threshold": 0.2680322912235046,
+        "confusion": {
+          "tn": 2,
+          "fp": 2,
+          "fn": 0,
+          "tp": 13
+        },
+        "sensitivity": 1.0,
+        "specificity": 0.5,
+        "precision": 0.8666666666666667,
+        "average_precision": 0.9704231665770127,
+        "roc_auc": 0.9038461538461539,
+        "brier": 0.12681281605468714
+      },
+      "test": {
+        "n": 17,
+        "positive_n": 13,
+        "threshold": 0.2680322912235046,
+        "confusion": {
+          "tn": 0,
+          "fp": 4,
+          "fn": 0,
+          "tp": 13
+        },
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "precision": 0.7647058823529411,
+        "average_precision": 0.9945054945054945,
+        "roc_auc": 0.9807692307692308,
+        "brier": 0.10876251849986689
+      }
+    },
+    "mood_change_heuristic": {
+      "test": {
+        "n": 17,
+        "positive_n": 13,
+        "threshold": 0.5,
+        "confusion": {
+          "tn": 4,
+          "fp": 0,
+          "fn": 12,
+          "tp": 1
+        },
+        "sensitivity": 0.07692307692307693,
+        "specificity": 1.0,
+        "precision": 1.0
+      }
+    },
+    "prevalence_baseline": {
+      "test": {
+        "n": 17,
+        "positive_n": 13,
+        "threshold": 0.5,
+        "confusion": {
+          "tn": 0,
+          "fp": 4,
+          "fn": 0,
+          "tp": 13
+        },
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "precision": 0.7647058823529411,
+        "average_precision": 0.7647058823529411,
+        "roc_auc": 0.5,
+        "brier": 0.18016470588235295
+      }
+    }
+  }
+}
